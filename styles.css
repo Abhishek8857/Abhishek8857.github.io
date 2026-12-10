@@ -118,22 +118,36 @@ a {
 }
 
 .side-nav {
+  --wheel-item-h: 40px;
+  --wheel-gap: 6px;
+  --wheel-step: 46px;
   position: fixed;
   left: 1.25rem;
   top: 50%;
   transform: translateY(-50%);
   z-index: 90;
+  width: 162px;
+  height: calc(var(--wheel-item-h) * 3 + var(--wheel-gap) * 2);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 82%, transparent 100%);
+}
+
+.side-wheel-track {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
-  width: 152px;
+  gap: var(--wheel-gap);
+  transform: translateY(calc((1 - var(--active-index, 0)) * var(--wheel-step)));
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .side-tab {
   display: flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.5rem 0.65rem;
+  height: var(--wheel-item-h);
+  flex-shrink: 0;
+  padding: 0 0.7rem;
   border-radius: var(--radius-sm);
   border-left: 2px solid var(--border);
   text-decoration: none;
@@ -141,10 +155,11 @@ a {
   font-size: 0.78rem;
   font-weight: 500;
   color: var(--text-subtle);
-  opacity: 0.52;
+  opacity: 0.45;
+  transform-origin: left center;
   transition:
-    opacity 0.22s ease,
-    transform 0.22s ease,
+    opacity 0.28s ease,
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     color 0.22s ease,
     border-color 0.22s ease,
     background-color 0.22s ease;
@@ -155,15 +170,28 @@ a {
   height: 2px;
   background: var(--text-subtle);
   flex-shrink: 0;
-  transition: width 0.22s ease, background-color 0.22s ease;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.side-tab[data-wheel="prev"],
+.side-tab[data-wheel="next"] {
+  opacity: 0.45;
+  transform: translateX(0) scale(0.92);
+}
+
+.side-tab[data-wheel="far"] {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px) scale(0.84);
 }
 
 .side-tab:hover {
-  opacity: 0.88;
+  opacity: 0.9;
   color: var(--text);
 }
 
-.side-tab.active {
+.side-tab.active,
+.side-tab[data-wheel="active"] {
   opacity: 1;
   color: var(--text);
   font-weight: 600;

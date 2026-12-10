@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=5" />
+  <link rel="stylesheet" href="styles.css?v=6" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -55,30 +55,32 @@
   </header>
 
   <nav class="side-nav" aria-label="Section Navigation">
-    <a href="#overview" class="side-tab active" data-section="overview">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Overview</span>
-    </a>
-    <a href="#experience" class="side-tab" data-section="experience">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Experience</span>
-    </a>
-    <a href="#projects" class="side-tab" data-section="projects">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Projects</span>
-    </a>
-    <a href="#education" class="side-tab" data-section="education">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Education</span>
-    </a>
-    <a href="#skills" class="side-tab" data-section="skills">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Skills</span>
-    </a>
-    <a href="#contact" class="side-tab" data-section="contact">
-      <span class="side-tab-indicator" aria-hidden="true"></span>
-      <span class="side-tab-label">Contact</span>
-    </a>
+    <div class="side-wheel-track">
+      <a href="#overview" class="side-tab active" data-section="overview" data-wheel="active">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Overview</span>
+      </a>
+      <a href="#experience" class="side-tab" data-section="experience" data-wheel="next">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Experience</span>
+      </a>
+      <a href="#projects" class="side-tab" data-section="projects" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Projects</span>
+      </a>
+      <a href="#education" class="side-tab" data-section="education" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Education</span>
+      </a>
+      <a href="#skills" class="side-tab" data-section="skills" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Skills</span>
+      </a>
+      <a href="#contact" class="side-tab" data-section="contact" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Contact</span>
+      </a>
+    </div>
   </nav>
 
   <main id="main-content">
@@ -594,6 +596,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>

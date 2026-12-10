@@ -3,7 +3,8 @@
   const mobileNav = document.getElementById("mobile-nav");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
-  const sideTabs = document.querySelectorAll(".side-tab");
+  const sideWheelTrack = document.querySelector(".side-wheel-track");
+  const sideTabs = Array.from(document.querySelectorAll(".side-tab"));
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   const copyButtons = document.querySelectorAll(".copy-btn");
@@ -100,14 +101,33 @@
     });
   });
 
-  // Active side-tab & mobile-link focus on scroll
+  // Active side-tab wheel & mobile-link focus on scroll
   const setActiveSection = (activeId) => {
-    sideTabs.forEach((tab) => {
-      const isMatch = tab.getAttribute("data-section") === activeId;
+    const activeIndex = Math.max(
+      0,
+      sideTabs.findIndex((tab) => tab.getAttribute("data-section") === activeId)
+    );
+
+    if (sideWheelTrack) {
+      sideWheelTrack.style.setProperty("--active-index", String(activeIndex));
+    }
+
+    sideTabs.forEach((tab, index) => {
+      const diff = index - activeIndex;
+      const isMatch = diff === 0;
       tab.classList.toggle("active", isMatch);
-      if (isMatch) {
+
+      if (diff === 0) {
+        tab.setAttribute("data-wheel", "active");
         tab.setAttribute("aria-current", "true");
+      } else if (diff === -1) {
+        tab.setAttribute("data-wheel", "prev");
+        tab.removeAttribute("aria-current");
+      } else if (diff === 1) {
+        tab.setAttribute("data-wheel", "next");
+        tab.removeAttribute("aria-current");
       } else {
+        tab.setAttribute("data-wheel", "far");
         tab.removeAttribute("aria-current");
       }
     });
