@@ -118,132 +118,118 @@ a {
 }
 
 .side-nav {
-  --wheel-item-h: 48px;
-  --wheel-gap: 8px;
-  --wheel-step: 56px;
   position: fixed;
-  left: 0.5rem;
+  left: 0;
   top: 50%;
   transform: translateY(-50%);
   z-index: 90;
-  width: 204px;
-  height: 224px;
+  width: 196px;
+  height: 380px;
   overflow: visible;
 }
 
-/* Circular wheel outline */
-.side-nav::after {
-  content: "";
+.semi-wheel-svg {
   position: absolute;
-  width: 224px;
-  height: 224px;
-  left: -26px;
-  top: 0;
-  border-radius: 50%;
-  border: 1.5px solid var(--border);
-  border-right-color: var(--border-teal);
-  box-shadow: inset 0 0 0 1px rgba(20, 184, 166, 0.06);
+  inset: 0;
+  width: 196px;
+  height: 380px;
   pointer-events: none;
 }
 
-.side-wheel-viewport {
-  position: relative;
-  top: 50%;
-  transform: translateY(-50%);
-  height: calc(var(--wheel-item-h) * 3 + var(--wheel-gap) * 2);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
-  mask-image: linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%);
+.semi-wheel-band {
+  fill: rgba(12, 16, 16, 0.72);
 }
 
-/* Fixed center focus slot inside the wheel */
-.side-wheel-viewport::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  right: 16px;
-  top: var(--wheel-step);
-  height: var(--wheel-item-h);
-  border-radius: 999px;
-  border: 1px solid var(--border-teal);
-  border-left: 3px solid var(--teal);
-  background: rgba(20, 184, 166, 0.08);
-  pointer-events: none;
+.semi-wheel-outline,
+.semi-wheel-outline-inner {
+  stroke: #262e2e;
+  stroke-width: 1.5;
+}
+
+.semi-wheel-focus-arc {
+  stroke: var(--teal);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+
+.semi-wheel-notch {
+  stroke: var(--teal);
+  stroke-width: 2.5;
+  stroke-linecap: round;
 }
 
 .side-wheel-track {
   position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  gap: var(--wheel-gap);
-  transform: translateY(calc((1 - var(--active-index, 0)) * var(--wheel-step)));
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  width: 100%;
+  height: 100%;
 }
 
 .side-tab {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 112px;
+  height: 36px;
+  margin-top: -18px;
+  margin-left: -56px;
   display: flex;
   align-items: center;
-  gap: 0.65rem;
-  height: var(--wheel-item-h);
-  flex-shrink: 0;
-  padding: 0 1rem;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0 0.65rem;
   border-radius: 999px;
   text-decoration: none;
   font-family: var(--font-code);
-  font-size: 0.82rem;
+  font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-muted);
-  opacity: 0.6;
-  transform-origin: left center;
+  opacity: 0;
+  transform: translate(var(--wheel-x, 128px), var(--wheel-y, 0px)) rotate(var(--wheel-rot, 0deg));
   transition:
-    opacity 0.28s ease,
-    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease,
     color 0.22s ease,
-    font-size 0.22s ease;
+    background-color 0.22s ease,
+    border-color 0.22s ease;
 }
 
 .side-tab-indicator {
-  width: 9px;
-  height: 2px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
   background: var(--text-subtle);
   flex-shrink: 0;
-  transition: width 0.25s ease, height 0.25s ease, background-color 0.25s ease;
+  transition: width 0.25s ease, background-color 0.25s ease;
 }
 
-.side-tab[data-wheel="prev"] {
-  opacity: 0.62;
-  transform: translateX(0px) perspective(420px) rotateX(20deg) scale(0.9);
-}
-
+.side-tab[data-wheel="prev"],
 .side-tab[data-wheel="next"] {
-  opacity: 0.62;
-  transform: translateX(0px) perspective(420px) rotateX(-20deg) scale(0.9);
+  opacity: 0.68;
 }
 
 .side-tab[data-wheel="far"] {
   opacity: 0;
   pointer-events: none;
-  transform: translateX(-10px) scale(0.78);
 }
 
 .side-tab:hover {
-  opacity: 0.95;
-  color: var(--text);
+  opacity: 1;
+  color: #ffffff;
 }
 
 .side-tab.active,
 .side-tab[data-wheel="active"] {
   opacity: 1;
   color: #ffffff;
-  font-size: 0.92rem;
+  font-size: 0.84rem;
   font-weight: 700;
-  transform: translateX(12px) scale(1.03);
+  border: 1px solid var(--border-teal);
+  background: rgba(20, 184, 166, 0.14);
 }
 
 .side-tab.active .side-tab-indicator {
-  width: 20px;
-  height: 3px;
+  width: 8px;
+  height: 8px;
   background: var(--teal);
 }
 

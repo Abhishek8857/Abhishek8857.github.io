@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=8" />
+  <link rel="stylesheet" href="styles.css?v=9" />
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -55,33 +55,55 @@
   </header>
 
   <nav class="side-nav" aria-label="Section Navigation">
-    <div class="side-wheel-viewport">
-      <div class="side-wheel-track">
-        <a href="#overview" class="side-tab active" data-section="overview" data-wheel="active">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Overview</span>
-        </a>
-        <a href="#experience" class="side-tab" data-section="experience" data-wheel="next">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Experience</span>
-        </a>
-        <a href="#projects" class="side-tab" data-section="projects" data-wheel="far">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Projects</span>
-        </a>
-        <a href="#education" class="side-tab" data-section="education" data-wheel="far">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Education</span>
-        </a>
-        <a href="#skills" class="side-tab" data-section="skills" data-wheel="far">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Skills</span>
-        </a>
-        <a href="#contact" class="side-tab" data-section="contact" data-wheel="far">
-          <span class="side-tab-indicator" aria-hidden="true"></span>
-          <span class="side-tab-label">Contact</span>
-        </a>
-      </div>
+    <svg class="semi-wheel-svg" viewBox="0 0 196 380" fill="none" aria-hidden="true">
+      <!-- Semicircular ring band: outer R=188, inner R=68, center (0, 190) -->
+      <path
+        class="semi-wheel-band"
+        d="M 0 2 A 188 188 0 0 1 0 378 L 0 258 A 68 68 0 0 0 0 122 Z"
+      />
+      <!-- Outer & inner semicircular outlines -->
+      <path
+        class="semi-wheel-outline"
+        d="M 0 2 A 188 188 0 0 1 0 378"
+      />
+      <path
+        class="semi-wheel-outline-inner"
+        d="M 0 122 A 68 68 0 0 1 0 258"
+      />
+      <!-- Teal arc highlight around the center focus zone -->
+      <path
+        class="semi-wheel-focus-arc"
+        d="M 164 98 A 188 188 0 0 1 164 282"
+      />
+      <!-- Center focus notch -->
+      <line class="semi-wheel-notch" x1="180" y1="190" x2="194" y2="190" />
+    </svg>
+
+    <div class="side-wheel-track">
+      <a href="#overview" class="side-tab active" data-section="overview" data-wheel="active">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Overview</span>
+      </a>
+      <a href="#experience" class="side-tab" data-section="experience" data-wheel="next">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Experience</span>
+      </a>
+      <a href="#projects" class="side-tab" data-section="projects" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Projects</span>
+      </a>
+      <a href="#education" class="side-tab" data-section="education" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Education</span>
+      </a>
+      <a href="#skills" class="side-tab" data-section="skills" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Skills</span>
+      </a>
+      <a href="#contact" class="side-tab" data-section="contact" data-wheel="far">
+        <span class="side-tab-indicator" aria-hidden="true"></span>
+        <span class="side-tab-label">Contact</span>
+      </a>
     </div>
   </nav>
 
@@ -598,6 +620,6 @@
     </div>
   </footer>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>

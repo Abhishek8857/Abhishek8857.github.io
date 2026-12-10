@@ -101,21 +101,30 @@
     });
   });
 
-  // Active side-tab wheel & mobile-link focus on scroll
+  // Active semicircular wheel & mobile-link focus on scroll
   const setActiveSection = (activeId) => {
     const activeIndex = Math.max(
       0,
       sideTabs.findIndex((tab) => tab.getAttribute("data-section") === activeId)
     );
 
-    if (sideWheelTrack) {
-      sideWheelTrack.style.setProperty("--active-index", String(activeIndex));
-    }
+    const radiusMid = 128;
+    const stepDeg = 42;
 
     sideTabs.forEach((tab, index) => {
       const diff = index - activeIndex;
       const isMatch = diff === 0;
       tab.classList.toggle("active", isMatch);
+
+      const angleDeg = Math.max(-82, Math.min(82, diff * stepDeg));
+      const angleRad = (angleDeg * Math.PI) / 180;
+      const x = Math.round(radiusMid * Math.cos(angleRad));
+      const y = Math.round(radiusMid * Math.sin(angleRad));
+      const tiltDeg = Math.round(angleDeg * 0.45);
+
+      tab.style.setProperty("--wheel-x", `${x}px`);
+      tab.style.setProperty("--wheel-y", `${y}px`);
+      tab.style.setProperty("--wheel-rot", `${tiltDeg}deg`);
 
       if (diff === 0) {
         tab.setAttribute("data-wheel", "active");
