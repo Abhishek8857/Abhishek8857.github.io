@@ -3,8 +3,7 @@
   const mobileNav = document.getElementById("mobile-nav");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
-  const sideWheelTrack = document.querySelector(".side-wheel-track");
-  const sideTabs = Array.from(document.querySelectorAll(".side-tab"));
+  const sideNavLinks = Array.from(document.querySelectorAll(".side-nav-link"));
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
   const sections = Array.from(document.querySelectorAll("main section[id]"));
   const copyButtons = document.querySelectorAll(".copy-btn");
@@ -101,43 +100,16 @@
     });
   });
 
-  // Active semicircular wheel & mobile-link focus on scroll
+  // Keep the side and mobile navigation in sync with the current section.
   const setActiveSection = (activeId) => {
-    const activeIndex = Math.max(
-      0,
-      sideTabs.findIndex((tab) => tab.getAttribute("data-section") === activeId)
-    );
+    sideNavLinks.forEach((link) => {
+      const isMatch = link.getAttribute("data-section") === activeId;
+      link.classList.toggle("active", isMatch);
 
-    const radiusMid = 128;
-    const stepDeg = 42;
-
-    sideTabs.forEach((tab, index) => {
-      const diff = index - activeIndex;
-      const isMatch = diff === 0;
-      tab.classList.toggle("active", isMatch);
-
-      const angleDeg = Math.max(-82, Math.min(82, diff * stepDeg));
-      const angleRad = (angleDeg * Math.PI) / 180;
-      const x = Math.round(radiusMid * Math.cos(angleRad));
-      const y = Math.round(radiusMid * Math.sin(angleRad));
-      const tiltDeg = Math.round(angleDeg * 0.45);
-
-      tab.style.setProperty("--wheel-x", `${x}px`);
-      tab.style.setProperty("--wheel-y", `${y}px`);
-      tab.style.setProperty("--wheel-rot", `${tiltDeg}deg`);
-
-      if (diff === 0) {
-        tab.setAttribute("data-wheel", "active");
-        tab.setAttribute("aria-current", "true");
-      } else if (diff === -1) {
-        tab.setAttribute("data-wheel", "prev");
-        tab.removeAttribute("aria-current");
-      } else if (diff === 1) {
-        tab.setAttribute("data-wheel", "next");
-        tab.removeAttribute("aria-current");
+      if (isMatch) {
+        link.setAttribute("aria-current", "location");
       } else {
-        tab.setAttribute("data-wheel", "far");
-        tab.removeAttribute("aria-current");
+        link.removeAttribute("aria-current");
       }
     });
 
