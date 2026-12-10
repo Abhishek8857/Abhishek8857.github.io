@@ -102,9 +102,15 @@
 
   // Keep the side and mobile navigation in sync with the current section.
   const setActiveSection = (activeId) => {
-    sideNavLinks.forEach((link) => {
+    const wheelAngles = [-72, -43, -14, 14, 43, 72];
+    const wheelRadius = 110;
+
+    sideNavLinks.forEach((link, index) => {
       const isMatch = link.getAttribute("data-section") === activeId;
       link.classList.toggle("active", isMatch);
+      const angle = (wheelAngles[index] * Math.PI) / 180;
+      link.style.setProperty("--wheel-x", `${Math.round(wheelRadius * Math.cos(angle))}px`);
+      link.style.setProperty("--wheel-y", `${Math.round(wheelRadius * Math.sin(angle))}px`);
 
       if (isMatch) {
         link.setAttribute("aria-current", "location");
