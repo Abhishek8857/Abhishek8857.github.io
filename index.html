@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Deshmukh — Robotic Systems Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of Abhishek Deshmukh — M.Sc. Robotic Systems Engineering (RWTH Aachen), Robotics Engineer (HiWi) at WZL. Embodied AI, ROS 2, MoveIt 2, Nav2, Isaac Sim, and Computer Vision."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container nav-container">
+      <a href="#top" class="brand" aria-label="Abhishek Deshmukh Home">
+        <span class="brand-mark">AD</span>
+        <span class="brand-text">Abhishek Deshmukh</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#contact" class="nav-link">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button
+          type="button"
+          class="icon-btn"
+          id="theme-toggle"
+          aria-label="Toggle color theme"
+          title="Toggle color theme"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-btn mobile-menu-btn"
+          id="mobile-menu-toggle"
+          aria-label="Open menu"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-nav" id="mobile-nav" hidden>
+      <a href="#experience" class="mobile-nav-link">Experience</a>
+      <a href="#projects" class="mobile-nav-link">Projects</a>
+      <a href="#education" class="mobile-nav-link">Education</a>
+      <a href="#skills" class="mobile-nav-link">Skills</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero -->
+    <section class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            Aachen, Germany · RWTH Aachen &amp; WZL
+          </div>
+          <h1 class="hero-title">
+            Abhishek Deshmukh
+          </h1>
+          <p class="hero-subtitle">
+            Robotic Systems Engineer bridging <strong>ROS 2 manipulation &amp; navigation</strong> with
+            <strong>Embodied AI agents</strong>, sim-to-real transfer, and industrial computer vision.
+          </p>
+          <p class="hero-summary">
+            Currently working as a Robotics Engineer (HiWi) at Werkzeugmaschinenlabor (WZL) in Aachen while
+            completing my M.Sc. in Robotic Systems Engineering at RWTH Aachen University. My work spans
+            KUKA &amp; Kinova manipulation, Nav2/SLAM autonomy, NVIDIA Isaac Sim, and LLM/VLM-orchestrated
+            robotic assembly.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            <a
+              href="https://github.com/Abhishek8857"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-ghost"
+            >
+              GitHub
+              <span aria-hidden="true">&nearr;</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Profile Highlights">
+          <div class="profile-header">
+            <div class="avatar-placeholder" aria-hidden="true">AD</div>
+            <div>
+              <div class="profile-name">Abhishek Deshmukh</div>
+              <div class="profile-role">M.Sc. Robotic Systems Engineering</div>
+            </div>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-box">
+              <span class="metric-value">1.0</span>
+              <span class="metric-label">Thesis &amp; Research Grade</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">97.3%</span>
+              <span class="metric-label">Agent Tool-Selection Accuracy</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">98.5%</span>
+              <span class="metric-label">Bolt Detection mAP@0.5</span>
+            </div>
+            <div class="metric-box">
+              <span class="metric-value">100%</span>
+              <span class="metric-label">Episodic Memory Coverage</span>
+            </div>
+          </div>
+
+          <ul class="quick-facts">
+            <li>
+              <span class="fact-key">Focus</span>
+              <span class="fact-val">ROS 2, MoveIt 2, Nav2, Embodied AI</span>
+            </li>
+            <li>
+              <span class="fact-key">Platforms</span>
+              <span class="fact-val">KUKA KR 240, KUKA Omnimove, Kinova Gen3, Kairos</span>
+            </li>
+            <li>
+              <span class="fact-key">Languages</span>
+              <span class="fact-val">English (Fluent), German (C1), Marathi, Hindi</span>
+            </li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Work Experience -->
+    <section class="section" id="experience">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Career</span>
+          <h2 class="section-title">Work Experience</h2>
+          <p class="section-desc">
+            Hands-on robotics engineering, system integration, technical leadership, and mechanical design across research and industry.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">04/2025 – Present</span>
+              <span class="timeline-location">Aachen, Germany</span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Robotics Engineer (HiWi)</h3>
+                <span class="company-name">Werkzeugmaschinenlabor (WZL)</span>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  Developed a ROS 2-based battery mounting and demounting system with the KUKA KR 240 R2900-2 using MoveIt 2, including URDF/SRDF modeling, controller configuration, and deployment of an AI agent on the Kinova Gen3.
+                </li>
+                <li>
+                  Implemented custom odometry for the KUKA Omnimove platform and integrated the Nav2 stack with SLAM-based mapping for autonomous navigation.
+                </li>
+                <li>
+                  Established wireless TCP/UDP-based communication between the control system and the robot over Zenoh for low-latency remote operation.
+                </li>
+                <li>
+                  Configured GPU-accelerated Docker/ROS environments, managed Git workflows, authored technical documentation, and presented research results to specialist audiences.
+                </li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">ROS 2</span>
+                <span class="tag">MoveIt 2</span>
+                <span class="tag">Nav2 &amp; SLAM</span>
+                <span class="tag">Zenoh</span>
+                <span class="tag">TCP/UDP</span>
+                <span class="tag">Docker</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">04/2021 – 08/2022</span>
+              <span class="timeline-location">Pune, India</span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Associate Systems Engineer</h3>
+                <span class="company-name">TATA Consultancy Services</span>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  Led a team of eight in the creation and quality assurance of technical product documentation using an optimized review process.
+                </li>
+                <li>
+                  Analyzed complex technical systems and reviewed 3D models and manufacturing designs.
+                </li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Systems Analysis</span>
+                <span class="tag">Team Leadership</span>
+                <span class="tag">3D Model Review</span>
+                <span class="tag">Quality Assurance</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="timeline-item">
+            <div class="timeline-meta">
+              <span class="timeline-date">10/2019 – 10/2020</span>
+              <span class="timeline-location">Pune, India</span>
+            </div>
+            <div class="timeline-body">
+              <div class="timeline-head">
+                <h3>Associate Mechanical Engineer</h3>
+                <span class="company-name">FATCAT Robotics</span>
+              </div>
+              <ul class="bullet-list">
+                <li>
+                  Developed wheel assemblies, chassis, and brush assemblies for cleaning robots.
+                </li>
+                <li>
+                  Conducted kinematic simulations and Finite Element Analysis (FEA) for mechanical feasibility testing.
+                </li>
+              </ul>
+              <div class="tag-row">
+                <span class="tag">Mechanical Design</span>
+                <span class="tag">Kinematic Simulation</span>
+                <span class="tag">FEA</span>
+                <span class="tag">Mobile Robots</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects & Research -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <span class="section-kicker">Research &amp; Engineering</span>
+            <h2 class="section-title">Featured Projects</h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="embodied-ai">Embodied AI</button>
+            <button type="button" class="filter-btn" data-filter="vision">Computer Vision</button>
+            <button type="button" class="filter-btn" data-filter="robotics">ROS 2 &amp; Sim-to-Real</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Master Thesis -->
+          <article class="project-card" data-categories="embodied-ai robotics">
+            <div class="project-top">
+              <span class="badge badge-accent">Master Thesis · Grade 1.0</span>
+              <span class="badge badge-subtle">Under review for ICRA 2026</span>
+            </div>
+            <h3 class="project-title">
+              Embodied AI Framework with Episodic Memory &amp; Autonomous Recovery
+            </h3>
+            <p class="project-subtitle">
+              Architectural Adaptation of Embodied AI Frameworks with Episodic Memory and Recovery Mechanisms for Orchestrating Robotic Task Sequences in Flexible Assembly Automation
+            </p>
+            <ul class="bullet-list">
+              <li>
+                Developed a LangChain/ROS 2-based AI agent for autonomous manipulation (Kinova Gen3, NVIDIA Isaac Sim) using Contact-GraspNet and Gemini segmentation, achieving sim-to-real transfer to real Kinova and Kairos (Robotnik) platforms.
+              </li>
+              <li>
+                Engineered an episodic memory module and autonomous task-recovery mechanism validated across tested LLMs (Qwen, Mistral).
+              </li>
+            </ul>
+            <div class="project-metrics">
+              <div class="mini-stat">
+                <strong>97.3%</strong>
+                <span>Tool-selection accuracy</span>
+              </div>
+              <div class="mini-stat">
+                <strong>100%</strong>
+                <span>Memory coverage</span>
+              </div>
+              <div class="mini-stat">
+                <strong>100%</strong>
+                <span>Recovery-trigger rate</span>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">LangChain</span>
+              <span class="tag">ROS 2</span>
+              <span class="tag">Isaac Sim</span>
+              <span class="tag">Contact-GraspNet</span>
+              <span class="tag">Qwen / Mistral</span>
+            </div>
+          </article>
+
+          <!-- Research Project -->
+          <article class="project-card" data-categories="embodied-ai robotics">
+            <div class="project-top">
+              <span class="badge badge-accent">Research Project · Grade 1.0</span>
+              <span class="badge badge-subtle">Peer-reviewed Publication</span>
+            </div>
+            <h3 class="project-title">
+              AI-Driven Voice-to-Action for Flexible &amp; Adaptive Assembly
+            </h3>
+            <p class="project-subtitle">
+              Integrating LLMs and VLMs with an AI-Agent for Robotic Execution
+            </p>
+            <ul class="bullet-list">
+              <li>
+                Built a voice-controlled AI agent that translates spoken operator input into structured robotic action sequences using LLMs and VLMs for flexible planning and execution.
+              </li>
+              <li>
+                Served as the architectural foundation for the Master Thesis and resulted in a peer-reviewed publication.
+              </li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">LLMs</span>
+              <span class="tag">VLMs</span>
+              <span class="tag">Voice-to-Action</span>
+              <span class="tag">AI Agents</span>
+              <span class="tag">Robotic Assembly</span>
+            </div>
+          </article>
+
+          <!-- ScrewDetect -->
+          <article class="project-card" data-categories="vision robotics">
+            <div class="project-top">
+              <span class="badge badge-accent">Computer Vision</span>
+              <span class="badge badge-subtle">RealSense · YOLO11</span>
+            </div>
+            <h3 class="project-title">
+              ScrewDetect — Real-Time Bolt Detection &amp; Size Estimation
+            </h3>
+            <p class="project-subtitle">
+              Automated detection and depth-based sizing of new and rusted Allen bolts (M4–M16)
+            </p>
+            <ul class="bullet-list">
+              <li>
+                Trained YOLO11 on a self-collected Intel RealSense dataset annotated via CVAT for robust detection of both new and corroded Allen bolts across M4–M16 sizes.
+              </li>
+              <li>
+                Implemented depth-based bolt size estimation using RealSense depth data inside a reproducible Docker pipeline.
+              </li>
+            </ul>
+            <div class="project-metrics">
+              <div class="mini-stat">
+                <strong>96.5%</strong>
+                <span>Precision</span>
+              </div>
+              <div class="mini-stat">
+                <strong>97.6%</strong>
+                <span>Recall</span>
+              </div>
+              <div class="mini-stat">
+                <strong>98.5%</strong>
+                <span>mAP@0.5</span>
+              </div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">YOLO11</span>
+              <span class="tag">PyTorch</span>
+              <span class="tag">CVAT</span>
+              <span class="tag">RealSense</span>
+              <span class="tag">Docker</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education & Languages -->
+    <section class="section" id="education">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Academic Background</span>
+          <h2 class="section-title">Education &amp; Languages</h2>
+        </div>
+
+        <div class="edu-grid">
+          <article class="edu-card">
+            <div class="edu-meta">
+              <span class="timeline-date">10/2022 – 03/2027</span>
+              <span class="timeline-location">Aachen, Germany</span>
+            </div>
+            <h3>M. Sc. Robotic Systems Engineering</h3>
+            <p class="edu-school">RWTH Aachen University</p>
+            <div class="edu-highlights">
+              <div class="edu-highlight">
+                <strong>Master Thesis (Grade 1.0):</strong> Architectural Adaptation of Embodied AI Frameworks with Episodic Memory and Recovery Mechanisms for Orchestrating Robotic Task Sequences in Flexible Assembly Automation <em>(Under review for ICRA 2026)</em>.
+              </div>
+              <div class="edu-highlight">
+                <strong>Research Project (Grade 1.0):</strong> AI-Driven Voice-to-Action for Flexible and Adaptive Assembly: Integrating LLMs and VLMs with an AI-agent for Robotic Execution <em>(Peer-reviewed Publication)</em>.
+              </div>
+            </div>
+          </article>
+
+          <article class="edu-card">
+            <div class="edu-meta">
+              <span class="timeline-date">07/2015 – 07/2019</span>
+              <span class="timeline-location">Pune, India</span>
+            </div>
+            <h3>B. E. Mechanical Engineering</h3>
+            <p class="edu-school">Pune University</p>
+            <p class="edu-note">
+              Foundational engineering training in mechanics, kinematics, manufacturing design, and finite element analysis.
+            </p>
+
+            <div class="languages-block">
+              <h4>Languages</h4>
+              <div class="lang-list">
+                <div class="lang-item">
+                  <span>English</span>
+                  <span class="lang-level">Fluent</span>
+                </div>
+                <div class="lang-item">
+                  <span>German</span>
+                  <span class="lang-level">C1</span>
+                </div>
+                <div class="lang-item">
+                  <span>Marathi, Hindi</span>
+                  <span class="lang-level">Mother Tongue</span>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Skills -->
+    <section class="section section-alt" id="skills">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">Toolbox</span>
+          <h2 class="section-title">Technical Skills</h2>
+        </div>
+
+        <div class="skills-grid">
+          <div class="skill-group">
+            <h3>Programming Languages</h3>
+            <div class="tag-row">
+              <span class="tag tag-lg">Python</span>
+              <span class="tag tag-lg">C++</span>
+              <span class="tag tag-lg">Bash</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Robotics Frameworks</h3>
+            <div class="tag-row">
+              <span class="tag tag-lg">ROS2</span>
+              <span class="tag tag-lg">MoveIt 2</span>
+              <span class="tag tag-lg">Nav2</span>
+            </div>
+          </div>
+
+          <div class="skill-group skill-group-wide">
+            <h3>AI &amp; Simulation</h3>
+            <div class="tag-row">
+              <span class="tag tag-lg">AI Agents</span>
+              <span class="tag tag-lg">PyTorch</span>
+              <span class="tag tag-lg">YOLOv8 / YOLO11</span>
+              <span class="tag tag-lg">CVAT</span>
+              <span class="tag tag-lg">LLMs</span>
+              <span class="tag tag-lg">VLMs</span>
+              <span class="tag tag-lg">LangChain</span>
+              <span class="tag tag-lg">NVIDIA Isaac Sim</span>
+              <span class="tag tag-lg">Isaac Lab</span>
+              <span class="tag tag-lg">Gazebo</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>DevOps &amp; Tools</h3>
+            <div class="tag-row">
+              <span class="tag tag-lg">Docker</span>
+              <span class="tag tag-lg">Git</span>
+              <span class="tag tag-lg">Linux</span>
+              <span class="tag tag-lg">OOP</span>
+            </div>
+          </div>
+
+          <div class="skill-group">
+            <h3>Communication Protocols</h3>
+            <div class="tag-row">
+              <span class="tag tag-lg">TCP/UDP</span>
+              <span class="tag tag-lg">Zenoh</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact-panel">
+          <div>
+            <span class="section-kicker">Get in Touch</span>
+            <h2 class="section-title">Let's Connect</h2>
+            <p class="section-desc">
+              Open to robotics engineering roles, embodied AI research collaborations, and autonomous manipulation projects.
+            </p>
+          </div>
+
+          <div class="contact-cards">
+            <div class="contact-item">
+              <span class="contact-label">Email</span>
+              <div class="contact-value-row">
+                <a href="mailto:abhishek.deshmukh1@rwth-aachen.de" class="contact-link">
+                  abhishek.deshmukh1@rwth-aachen.de
+                </a>
+                <button
+                  type="button"
+                  class="copy-btn"
+                  data-copy="abhishek.deshmukh1@rwth-aachen.de"
+                  aria-label="Copy email address"
+                >
+                  Copy
+                </button>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Phone</span>
+              <a href="tel:+491794300536" class="contact-link">+49 (0)179 4300536</a>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Location</span>
+              <span class="contact-text">52074 Aachen, Germany</span>
+            </div>
+
+            <div class="contact-item">
+              <span class="contact-label">Profiles</span>
+              <div class="profile-links">
+                <a
+                  href="https://github.com/Abhishek8857"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub &nearr;
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; <span id="current-year"></span> Abhishek Deshmukh. Built for GitHub Pages.</p>
+      <a href="#top" class="footer-top">Back to top &uarr;</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
