@@ -7,9 +7,30 @@
   const sections = document.querySelectorAll("main section[id]");
   const copyButtons = document.querySelectorAll(".copy-btn");
   const yearEl = document.getElementById("current-year");
+  const typedNameEl = document.getElementById("typed-name");
 
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
+  }
+
+  // Typing effect for hero name
+  if (typedNameEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const fullName = (typedNameEl.textContent || "").trim();
+    if (fullName) {
+      typedNameEl.textContent = "";
+      let index = 0;
+
+      const typeNextChar = () => {
+        if (index < fullName.length) {
+          typedNameEl.textContent += fullName.charAt(index);
+          index += 1;
+          const delay = fullName.charAt(index - 1) === " " ? 130 : 75;
+          setTimeout(typeNextChar, delay);
+        }
+      };
+
+      setTimeout(typeNextChar, 220);
+    }
   }
 
   // Mobile navigation toggle
