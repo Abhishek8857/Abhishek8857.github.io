@@ -3,8 +3,9 @@
   const mobileNav = document.getElementById("mobile-nav");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
-  const navLinks = document.querySelectorAll(".nav-link");
-  const sections = document.querySelectorAll("main section[id]");
+  const sideTabs = document.querySelectorAll(".side-tab");
+  const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
+  const sections = Array.from(document.querySelectorAll("main section[id]"));
   const copyButtons = document.querySelectorAll(".copy-btn");
   const yearEl = document.getElementById("current-year");
   const typedNameEl = document.getElementById("typed-name");
@@ -13,23 +14,38 @@
     yearEl.textContent = String(new Date().getFullYear());
   }
 
-  // Typing effect for hero name
+  // Infinite typing & deleting effect for hero name (3s pause)
   if (typedNameEl && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const fullName = (typedNameEl.textContent || "").trim();
     if (fullName) {
       typedNameEl.textContent = "";
       let index = 0;
+      let isDeleting = false;
 
-      const typeNextChar = () => {
-        if (index < fullName.length) {
-          typedNameEl.textContent += fullName.charAt(index);
+      const step = () => {
+        if (isDeleting) {
+          index -= 1;
+          typedNameEl.textContent = fullName.slice(0, index);
+          if (index > 0) {
+            setTimeout(step, 45);
+          } else {
+            isDeleting = false;
+            setTimeout(step, 350);
+          }
+        } else {
           index += 1;
-          const delay = fullName.charAt(index - 1) === " " ? 130 : 75;
-          setTimeout(typeNextChar, delay);
+          typedNameEl.textContent = fullName.slice(0, index);
+          if (index < fullName.length) {
+            const delay = fullName.charAt(index - 1) === " " ? 120 : 80;
+            setTimeout(step, delay);
+          } else {
+            isDeleting = true;
+            setTimeout(step, 3000);
+          }
         }
       };
 
-      setTimeout(typeNextChar, 220);
+      setTimeout(step, 220);
     }
   }
 
@@ -84,24 +100,63 @@
     });
   });
 
-  // Active nav highlight on scroll
-  if ("IntersectionObserver" in window && sections.length > 0) {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const id = entry.target.getAttribute("id");
-          navLinks.forEach((link) => {
-            const href = link.getAttribute("href");
-            link.classList.toggle("active", href === `#${id}`);
-          });
-        });
-      },
-      {
-        rootMargin: "-35% 0px -55% 0px",
+  // Active side-tab & mobile-link focus on scroll
+  const setActiveSection = (activeId) => {
+    sideTabs.forEach((tab) => {
+      const isMatch = tab.getAttribute("data-section") === activeId;
+      tab.classList.toggle("active", isMatch);
+      if (isMatch) {
+        tab.setAttribute("aria-current", "true");
+      } else {
+        tab.removeAttribute("aria-current");
       }
-    );
+    });
 
-    sections.forEach((section) => observer.observe(section));
+    mobileNavLinks.forEach((link) => {
+      link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
+    });
+  };
+
+  if (sections.length > 0) {
+    let ticking = false;
+
+    const updateActiveOnScroll = () => {
+      ticking = false;
+      const scrollY = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight;
+
+      if (scrollY < 80) {
+        setActiveSection(sections[0].id);
+        return;
+      }
+
+      if (window.innerHeight + scrollY >= docHeight - 24) {
+        setActiveSection(sections[sections.length - 1].id);
+        return;
+      }
+
+      const focusLine = window.innerHeight * 0.35;
+      let currentId = sections[0].id;
+
+      for (const section of sections) {
+        const rect = section.getBoundingClientRect();
+        if (rect.top <= focusLine) {
+          currentId = section.id;
+        }
+      }
+
+      setActiveSection(currentId);
+    };
+
+    const requestTick = () => {
+      if (!ticking) {
+        ticking = true;
+        window.requestAnimationFrame(updateActiveOnScroll);
+      }
+    };
+
+    window.addEventListener("scroll", requestTick, { passive: true });
+    window.addEventListener("resize", requestTick, { passive: true });
+    updateActiveOnScroll();
   }
 })();
