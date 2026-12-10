@@ -1,6 +1,4 @@
 (() => {
-  const root = document.documentElement;
-  const themeToggle = document.getElementById("theme-toggle");
   const mobileMenuToggle = document.getElementById("mobile-menu-toggle");
   const mobileNav = document.getElementById("mobile-nav");
   const filterButtons = document.querySelectorAll(".filter-btn");
@@ -13,20 +11,6 @@
   if (yearEl) {
     yearEl.textContent = String(new Date().getFullYear());
   }
-
-  // Theme initialization & toggle
-  const savedTheme = localStorage.getItem("portfolio-theme");
-  if (savedTheme === "light" || savedTheme === "dark") {
-    root.setAttribute("data-theme", savedTheme);
-  } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
-    root.setAttribute("data-theme", "light");
-  }
-
-  themeToggle?.addEventListener("click", () => {
-    const nextTheme = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", nextTheme);
-    localStorage.setItem("portfolio-theme", nextTheme);
-  });
 
   // Mobile navigation toggle
   mobileMenuToggle?.addEventListener("click", () => {
